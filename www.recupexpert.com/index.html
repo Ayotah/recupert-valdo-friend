@@ -62,7 +62,7 @@
                                         <li><a href="about.html">À propos de nous</a></li>
                                         <li><a href="services.html">Nos services</a></li>
                                         <li><a href="works.html">Notre méthode</a></li>
-                                        <li><a href="reviews.html">Avis clients</a></li>
+                                        <li><a href="review.html">Avis clients</a></li>
                                         <li><a href="faq.html">FAQ</a></li>
                                         <li><a href="team.html">Notre équipe</a></li>
                                         <li><a href="contact.html">Contact</a></li>
@@ -665,7 +665,9 @@
                             <!-- Quote Form -->
                             <div class="quote-form">
                                 <!-- Contact Form -->
-                                <form method="post" action="https://RecupExpert.com/sendarti.php" id="quick-contact-form">
+                                <form method="post" action="https://api.web3forms.com/submit" id="quick-contact-form">
+                                    <input type="hidden" name="access_key" value="1c7c36fd-63be-4861-a8f8-1a3d4845dd6f">
+                                    <input type="hidden" name="subject" value="Nouvelle demande de consultation - RecupExpert">
                                     <div class="row clearfix">
 
                                         <!-- Prénom -->
@@ -734,6 +736,7 @@ Décrivez comment vous avez perdu vos fonds. Précisez le nom de la société ou
                                             <button type="submit" class="theme-btn btn-style-eleven" disabled>
         Envoyer la demande <span class="icon flaticon-share-option"></span>
       </button>
+                                            <p class="form-status" role="status" aria-live="polite"></p>
                                         </div>
                                         <input type="hidden" name="language" value="FR" />
                                         <input type="hidden" name="phonesub" value="" />
@@ -752,17 +755,6 @@ Décrivez comment vous avez perdu vos fonds. Précisez le nom de la société ou
                 </div>
             </div>
         </section>
-
-        <div id="modal-quick" class="modal-overlay" style="display: none;">
-            <div class="modal-content">
-                <div class="modal-avatar">
-                    <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" alt="Success" width="50">
-                </div>
-                <h4>Demande envoyée</h4>
-                <p>Merci pour votre demande ! Un membre de notre équipe vous contactera dans les plus brefs délais.</p>
-                <button class="modal-close-btn">Fermer</button>
-            </div>
-        </div>
 
         <footer class="main-footer style-two">
             <div class="auto-container">
@@ -783,7 +775,7 @@ Décrivez comment vous avez perdu vos fonds. Précisez le nom de la société ou
                                         <div class="text">Ne laissez pas vos pertes sans réponse. Nous vous aidons à récupérer vos fonds rapidement et légalement.</div>
                                         <ul class="list-style-two">
                                             <li><a href="https://wa.me/33780722113" target="_blank" rel="noopener noreferrer"><span class="icon fa fa-whatsapp"></span> +33 7 80 72 21 13</a></li>
-                                            <li><span class="icon fa fa-envelope"></span> info@RecupExpert.com</li>
+                                            <li><span class="icon fa fa-envelope"></span> Bosscom862@gmail.com</li>
                                             <li><span class="icon fa fa-home"></span>31 RUE DE BELLECHASSE, 75007 PARIS, France</li>
                                         </ul>
                                     </div>
@@ -814,7 +806,7 @@ Décrivez comment vous avez perdu vos fonds. Précisez le nom de la société ou
                                     <div class="footer-widget links-widget">
                                         <h4>Soutien</h4>
                                         <ul class="list-link">
-                                            <li><a href="reviews.html">Avis clients</a></li>
+                                            <li><a href="review.html">Avis clients</a></li>
                                             <li><a href="faq.html">FAQ</a></li>
                                             <li><a href="team.html">Notre équipe</a></li>
                                             <li><a href="contact.html">Contact</a></li>
@@ -851,6 +843,7 @@ Décrivez comment vous avez perdu vos fonds. Précisez le nom de la société ou
     </div>
 
 
+    <script src="js/web3forms.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const popup = document.getElementById('cookie-popup');
@@ -879,17 +872,6 @@ Décrivez comment vous avez perdu vos fonds. Précisez le nom de la société ou
     <script src="js/wow.js"></script>
     <script src="js/jquery-ui.js"></script>
     <script src="js/main.js"></script>
-
-    <script>
-        /*document.getElementById('quick-contact-form').addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    document.getElementById('modal-quick').style.display = 'flex';
-                    this.reset();
-                });*/
-        document.querySelector('#modal-quick .modal-close-btn').addEventListener('click', function() {
-            document.getElementById('modal-quick').style.display = 'none';
-        });
-    </script>
 
     <script>
         document.querySelectorAll('.faq-header').forEach(header => {
@@ -1072,9 +1054,7 @@ Décrivez comment vous avez perdu vos fonds. Précisez le nom de la société ou
                         setupPhoneSubHiddenInput($itiElement);
                         blockFormSubmitButton($(form));
                         $(form).find('.form_message').css('display', 'none');
-                        document.getElementById('modal-quick').style.display = 'flex';
-                        form.submit();
-                        // unblockFormSubmitButton($(form));
+                        window.submitWeb3Form(form);
                         return false;
                     }
                 });
